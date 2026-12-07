@@ -1,3 +1,4 @@
+
 // ==========================================
 // MOBILE MENU
 // ==========================================
@@ -6,25 +7,39 @@ const menuBtn = document.getElementById("menuBtn");
 const closeBtn = document.getElementById("closeBtn");
 const mobileMenu = document.getElementById("mobileMenu");
 
-menuBtn.addEventListener("click", () => {
-    mobileMenu.classList.add("active");
-});
+if (menuBtn && closeBtn && mobileMenu) {
 
-closeBtn.addEventListener("click", () => {
-    mobileMenu.classList.remove("active");
-});
+    menuBtn.addEventListener("click", () => {
 
-// Close menu when a link is clicked
+        mobileMenu.classList.add("active");
 
-document.querySelectorAll(".mobile-menu a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        mobileMenu.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "true");
 
     });
 
-});
+    closeBtn.addEventListener("click", () => {
+
+        mobileMenu.classList.remove("active");
+
+        menuBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+    document.querySelectorAll(".mobile-menu a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            mobileMenu.classList.remove("active");
+
+            menuBtn.setAttribute("aria-expanded", "false");
+
+        });
+
+    });
+
+}
+
+
 
 // ==========================================
 // STICKY NAVBAR
@@ -32,23 +47,28 @@ document.querySelectorAll(".mobile-menu a").forEach(link => {
 
 const navbar = document.querySelector(".navbar");
 
-window.addEventListener("scroll", () => {
+if (navbar) {
 
-    if (window.scrollY > 50) {
+    window.addEventListener("scroll", () => {
 
-        navbar.style.top = "10px";
-        navbar.style.background = "rgba(255,255,255,.9)";
-        navbar.style.boxShadow = "0 20px 45px rgba(15,23,42,.12)";
+        if (window.scrollY > 50) {
 
-    } else {
+            navbar.style.top = "10px";
+            navbar.style.background = "rgba(255,255,255,.9)";
+            navbar.style.boxShadow = "0 20px 45px rgba(15,23,42,.12)";
 
-        navbar.style.top = "20px";
-        navbar.style.background = "rgba(255,255,255,.72)";
-        navbar.style.boxShadow = "0 12px 35px rgba(15,23,42,.08)";
+        } else {
 
-    }
+            navbar.style.top = "20px";
+            navbar.style.background = "rgba(255,255,255,.72)";
+            navbar.style.boxShadow = "0 12px 35px rgba(15,23,42,.08)";
 
-});
+        }
+
+    });
+
+}
+
 
 // ==========================================
 // HERO FLOATING ANIMATION
@@ -104,393 +124,221 @@ heroImage.addEventListener("mouseleave", () => {
 
 });
 
-// ==================================================
-// WHY CHOOSE US SCROLL ANIMATION
-// ==================================================
 
-const whyCards = document.querySelectorAll(".why-card");
-const whyContent = document.querySelector(".why-content");
+// ==========================================
+// COMBINED SECTION SCROLL ANIMATIONS
+// ==========================================
 
+const animatedElements = document.querySelectorAll(
+    ".why-card, .why-content, .process-card, .dentist-card, .transformation-card"
+);
 
-const whyObserver = new IntersectionObserver((entries)=>{
+const sectionObserver = new IntersectionObserver((entries) => {
 
-    entries.forEach(entry=>{
+    entries.forEach(entry => {
 
-        if(entry.isIntersecting){
+        if (entry.isIntersecting) {
 
             entry.target.classList.add("show");
+
+            sectionObserver.unobserve(entry.target);
 
         }
 
     });
 
-},{
-    threshold:0.2
+}, {
+    threshold: 0.2
 });
 
+animatedElements.forEach(element => {
 
-// Observe text
-
-if(whyContent){
-
-    whyObserver.observe(whyContent);
-
-}
-
-
-// Observe cards
-
-whyCards.forEach(card=>{
-
-    whyObserver.observe(card);
-
-});
-
-// ==================================================
-// TREATMENT PROCESS SCROLL ANIMATION
-// ==================================================
-
-const processCards = document.querySelectorAll(".process-card");
-
-
-const processObserver = new IntersectionObserver((entries)=>{
-
-    entries.forEach(entry=>{
-
-        if(entry.isIntersecting){
-
-            entry.target.classList.add("show");
-
-        }
-
-    });
-
-},{
-    threshold:0.2
-});
-
-
-processCards.forEach(card=>{
-
-    processObserver.observe(card);
-
-});
-
-
-// ==================================================
-// DENTISTS SECTION SCROLL ANIMATION
-// ==================================================
-
-const dentistCards = document.querySelectorAll(".dentist-card");
-
-
-const dentistObserver = new IntersectionObserver((entries)=>{
-
-    entries.forEach(entry=>{
-
-        if(entry.isIntersecting){
-
-            entry.target.classList.add("show");
-
-        }
-
-    });
-
-},{
-
-    threshold:0.2
+    sectionObserver.observe(element);
 
 });
 
 
 
-dentistCards.forEach(card=>{
-
-    dentistObserver.observe(card);
-
-});
-
-
-// ==================================================
-// SMILE TRANSFORMATIONS SCROLL ANIMATION
-// ==================================================
-
-const transformationCards = document.querySelectorAll(".transformation-card");
-
-
-const transformationObserver = new IntersectionObserver((entries)=>{
-
-    entries.forEach(entry=>{
-
-        if(entry.isIntersecting){
-
-            entry.target.classList.add("show");
-
-        }
-
-    });
-
-},{
-
-    threshold:0.2
-
-});
-
-
-
-transformationCards.forEach(card=>{
-
-    transformationObserver.observe(card);
-
-});
-
-
-// ==================================================
-// TESTIMONIAL AUTO SLIDER
-// ==================================================
+ // ==========================================
+ // TESTIMONIAL AUTO SLIDER
+ // ==========================================
 
 const slides = document.querySelectorAll(".testimonial-slide");
-
 const dots = document.querySelectorAll(".dot");
 
-
 let currentSlide = 0;
+let testimonialTimer = null;
 
+function showSlide(index) {
 
+    if (!slides.length || !dots.length) return;
 
-function showSlide(index){
-
-
-    slides.forEach((slide)=>{
-
+    slides.forEach(slide => {
         slide.classList.remove("active");
-
     });
 
-
-
-    dots.forEach((dot)=>{
-
+    dots.forEach(dot => {
         dot.classList.remove("active");
-
     });
-
-
 
     slides[index].classList.add("active");
 
-    dots[index].classList.add("active");
-
+    if (dots[index]) {
+        dots[index].classList.add("active");
+    }
 
 }
 
+function nextSlide() {
 
+    if (!slides.length) return;
 
-
-function nextSlide(){
-
-
-    currentSlide++;
-
-
-    if(currentSlide >= slides.length){
-
-        currentSlide = 0;
-
-    }
-
+    currentSlide = (currentSlide + 1) % slides.length;
 
     showSlide(currentSlide);
 
+}
+
+function startTestimonialTimer() {
+
+    if (slides.length > 1) {
+        testimonialTimer = setInterval(nextSlide, 4000);
+    }
 
 }
 
+dots.forEach((dot, index) => {
 
+    dot.addEventListener("click", () => {
 
-
-let testimonialTimer = setInterval(nextSlide,4000);
-
-
-
-
-
-// Dot Click Navigation
-
-
-dots.forEach((dot,index)=>{
-
-
-    dot.addEventListener("click",()=>{
-
+        if (index >= slides.length) return;
 
         currentSlide = index;
 
-
         showSlide(currentSlide);
-
-
 
         clearInterval(testimonialTimer);
 
-
-
-        testimonialTimer = setInterval(nextSlide,4000);
-
+        startTestimonialTimer();
 
     });
 
-
 });
 
-// ==================================================
+if (slides.length) {
+    showSlide(0);
+    startTestimonialTimer();
+}
+
+
+
+// ==========================================
 // BOOKING FORM VALIDATION
-// ==================================================
+// ==========================================
 
 const bookingForm = document.querySelector("#booking form");
 
+if (bookingForm) {
 
-if(bookingForm){
-
-    bookingForm.addEventListener("submit",(e)=>{
-
+    bookingForm.addEventListener("submit", (e) => {
 
         e.preventDefault();
 
-
-
-        const inputs = bookingForm.querySelectorAll(
-            "input, select"
-        );
-
+        const nameInput = bookingForm.querySelector('input[type="text"]');
+        const phoneInput = bookingForm.querySelector('input[type="tel"]');
+        const emailInput = bookingForm.querySelector('input[type="email"]');
+        const treatmentInput = bookingForm.querySelector("select");
+        const dateInput = bookingForm.querySelector('input[type="date"]');
+        const button = bookingForm.querySelector('button[type="submit"]');
 
         let valid = true;
 
+        // Reset previous errors
+        [nameInput, phoneInput, emailInput, treatmentInput, dateInput]
+            .forEach(input => {
+                input.style.border = "1px solid rgba(255,255,255,.2)";
+            });
 
+        // Check required fields
+        const inputs = [
+            nameInput,
+            phoneInput,
+            emailInput,
+            treatmentInput,
+            dateInput
+        ];
 
-        inputs.forEach(input=>{
+        inputs.forEach(input => {
 
-
-            if(input.value.trim() === ""){
-
-
+            if (!input.value.trim()) {
                 valid = false;
-
-
-                input.style.border =
-                "1px solid #ef4444";
-
-
-            } else {
-
-
-                input.style.border =
-                "1px solid rgba(255,255,255,.2)";
-
-
+                input.style.border = "1px solid #ef4444";
             }
-
 
         });
 
+        // Validate email
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+        if (emailInput.value.trim() && !emailPattern.test(emailInput.value.trim())) {
+            valid = false;
+            emailInput.style.border = "1px solid #ef4444";
+        }
 
+        // Validate phone number
+        const phoneDigits = phoneInput.value.replace(/\D/g, "");
 
+        if (phoneInput.value.trim() && phoneDigits.length < 7) {
+            valid = false;
+            phoneInput.style.border = "1px solid #ef4444";
+        }
 
-        if(!valid){
+        // Show validation error
+        if (!valid) {
 
+            button.innerHTML = "Please check your details";
+            button.style.background = "linear-gradient(90deg,#ef4444,#dc2626)";
 
-            const button = bookingForm.querySelector("button");
+            setTimeout(() => {
 
-
-            button.innerHTML =
-            `
-            Please fill all fields
-            `;
-
-
-            button.style.background =
-            "linear-gradient(90deg,#ef4444,#dc2626)";
-
-
-
-            setTimeout(()=>{
-
-
-                button.innerHTML =
-                `
-                Book Consultation
-                <i data-lucide="arrow-right"></i>
+                button.innerHTML = `
+                    Book Consultation
+                    <i data-lucide="arrow-right"></i>
                 `;
 
-
-                button.style.background =
-                "linear-gradient(90deg,#2563eb,#06b6d4)";
-
+                button.style.background = "linear-gradient(90deg,#2563eb,#06b6d4)";
 
                 lucide.createIcons();
 
-
-            },2500);
-
-
+            }, 2500);
 
             return;
 
-
         }
 
-
-
-
-
-
-        // SUCCESS
-
-
-        const button = bookingForm.querySelector("button");
-
-
-        button.innerHTML =
-        `
-        Appointment Requested ✓
-        `;
-
-
-
-        button.style.background =
-        "linear-gradient(90deg,#16a34a,#22c55e)";
-
-
+        // Demo success message
+        button.innerHTML = "Appointment Requested ✓";
+        button.style.background = "linear-gradient(90deg,#16a34a,#22c55e)";
 
         bookingForm.reset();
 
+        setTimeout(() => {
 
-
-
-        setTimeout(()=>{
-
-
-            button.innerHTML =
-            `
-            Book Consultation
-            <i data-lucide="arrow-right"></i>
+            button.innerHTML = `
+                Book Consultation
+                <i data-lucide="arrow-right"></i>
             `;
 
-
-            button.style.background =
-            "linear-gradient(90deg,#2563eb,#06b6d4)";
-
+            button.style.background = "linear-gradient(90deg,#2563eb,#06b6d4)";
 
             lucide.createIcons();
 
-
-        },4000);
-
-
+        }, 4000);
 
     });
 
 }
+
 
 /* ==========================================
    PREMIUM SCROLL REVEAL

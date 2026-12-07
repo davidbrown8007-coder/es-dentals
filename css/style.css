@@ -493,6 +493,9 @@ button{
 
     -webkit-background-clip:text;
 
+    -webkit-background-clip: text;
+background-clip: text;
+
     -webkit-text-fill-color:transparent;
 }
 
@@ -707,8 +710,28 @@ button{
 }
 
 .hero-image-frame{
-    animation:floatHero 6s ease-in-out infinite;
+    animation:none;
 }
+
+
+/* HERO IMAGE FLOATING ANIMATION */
+
+.hero-image-float {
+    animation: floatHero 6s ease-in-out infinite;
+}
+
+@keyframes floatHero {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+}
+
 
 .floating-card{
 
@@ -1096,6 +1119,9 @@ button{
 
     -webkit-background-clip:text;
 
+    -webkit-background-clip: text;
+background-clip: text;
+
     -webkit-text-fill-color:transparent;
 }
 
@@ -1176,78 +1202,72 @@ button{
     transition:.35s;
 }
 
-.service-card:hover{
+.service-card:hover {
 
-    transform:translateY(-12px);
-
-    box-shadow:
-    0 28px 55px rgba(37,99,235,.15);
-
-    transform:translateY(-10px);
+    transform: translateY(-10px);
 
     box-shadow:
         0 30px 60px rgba(15,23,42,.12);
 
-    border-color:#60a5fa;
+    border-color: #60a5fa;
 
 }
 
-.service-card:hover::before{
+.service-card:hover::before {
 
-    opacity:1;
+    opacity: 1;
+
 }
+
 
 
 /* ==========================
    ICON
 ========================== */
 
-.service-icon{
 
-    width:72px;
+/* SERVICE ICON */
 
-    height:72px;
+.service-icon {
 
-    border-radius:22px;
+    width: 72px;
+    height: 72px;
 
-    display:flex;
+    border-radius: 22px;
 
-    justify-content:center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    align-items:center;
+    margin-bottom: 28px;
 
-    margin-bottom:28px;
+    background: linear-gradient(135deg,#2563eb,#0ea5e9);
 
-    background:
-    linear-gradient(135deg,#2563eb,#0ea5e9);
+    color: white;
 
-    color:white;
-
-    box-shadow:
-    0 15px 30px rgba(37,99,235,.25);
-
-    transition:.35s ease;
+    box-shadow: 0 15px 30px rgba(37,99,235,.25);
 
     transition:
         transform .35s ease,
         box-shadow .35s ease;
+
 }
 
-.service-card:hover .service-icon{
+.service-card:hover .service-icon {
 
-    transform:rotate(-8deg) scale(1.08);
+    transform: scale(1.12) rotate(5deg);
 
-    transform:scale(1.12) rotate(5deg);
+    box-shadow: 0 0 35px rgba(37,99,235,.25);
 
-    box-shadow:
-        0 0 35px rgba(37,99,235,.25);
 }
 
-.service-icon svg{
+.service-icon svg {
 
-    width:34px;
-    height:34px;
+    width: 34px;
+    height: 34px;
+
 }
+
 
 
 /* ==========================
@@ -1404,6 +1424,9 @@ button{
 
     -webkit-background-clip:text;
 
+    -webkit-background-clip: text;
+background-clip: text;
+
     -webkit-text-fill-color:transparent;
 
 }
@@ -1477,101 +1500,81 @@ button{
 }
 
 
-.why-card{
 
-    padding:32px;
+/* WHY CHOOSE US CARDS */
 
-    border-radius:28px;
+.why-card {
 
-    background:
-    rgba(255,255,255,.08);
+    padding: 32px;
 
-    backdrop-filter:blur(18px);
+    border-radius: 28px;
 
-    border:
-    1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.08);
 
-    transition:.4s ease;
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,.15);
 
     transition:
         transform .35s ease,
         box-shadow .35s ease,
         border-color .35s ease;
 
+}
+
+.why-card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow: 0 30px 60px rgba(15,23,42,.12);
+
+    border-color: #60a5fa;
 
 }
 
 
-.why-card:hover{
+/* WHY CHOOSE US ICON */
 
-    transform:translateY(-12px);
+.why-icon {
 
-    box-shadow:
-    0 25px 60px rgba(34,211,238,.18);
+    width: 65px;
+    height: 65px;
 
-    transform:translateY(-10px);
+    border-radius: 20px;
 
-    box-shadow:
-        0 30px 60px rgba(15,23,42,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    border-color:#60a5fa;
+    background: rgba(34,211,238,.15);
 
+    border: 1px solid rgba(34,211,238,.3);
 
-}
-
-
-/* Icon */
-
-.why-icon{
-
-    width:65px;
-
-    height:65px;
-
-    border-radius:20px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    background:
-    rgba(34,211,238,.15);
-
-    border:
-    1px solid rgba(34,211,238,.3);
-
-    margin-bottom:22px;
-
-    transition:.35s;
+    margin-bottom: 22px;
 
     transition:
         transform .35s ease,
         box-shadow .35s ease;
-}
-
-
-.why-icon svg{
-
-    width:32px;
-
-    height:32px;
-
-    color:#22d3ee;
-}
-
-
-.why-card:hover .why-icon{
-
-    transform:scale(1.1) rotate(-8deg);
-
-    transform:scale(1.12) rotate(5deg);
-
-    box-shadow:
-        0 0 35px rgba(37,99,235,.25);
 
 }
+
+.why-icon svg {
+
+    width: 32px;
+    height: 32px;
+
+    color: #22d3ee;
+
+}
+
+.why-card:hover .why-icon {
+
+    transform: scale(1.12) rotate(5deg);
+
+    box-shadow: 0 0 35px rgba(37,99,235,.25);
+
+}
+
 
 
 /* Text */
@@ -1702,124 +1705,84 @@ button{
    PROCESS CARD
 ========================== */
 
-.process-card{
 
-    position:relative;
+/* PROCESS CARD */
 
-    padding:35px 25px;
+.process-card {
 
-    border-radius:28px;
+    position: relative;
 
-    background:
-    rgba(255,255,255,.85);
+    padding: 35px 25px;
 
-    border:
-    1px solid rgba(37,99,235,.08);
+    border-radius: 28px;
 
-    backdrop-filter:blur(15px);
+    background: rgba(255,255,255,.85);
 
-    overflow:hidden;
+    border: 1px solid rgba(37,99,235,.08);
 
-    transition:.4s ease;
+    backdrop-filter: blur(15px);
 
-    box-shadow:
+    overflow: hidden;
 
-    0 15px 40px rgba(15,23,42,.06);
+    box-shadow: 0 15px 40px rgba(15,23,42,.06);
 
     transition:
         transform .35s ease,
         box-shadow .35s ease,
         border-color .35s ease;
 
-        transition:
-        transform .35s ease,
-        box-shadow .35s ease,
-        border-color .35s ease;
+}
 
+.process-card:hover {
 
+    transform: translateY(-10px);
+
+    box-shadow: 0 30px 60px rgba(15,23,42,.12);
+
+    border-color: #60a5fa;
 
 }
 
 
-.process-card:hover{
+/* STEP NUMBER */
 
-    transform:translateY(-12px);
+.process-number {
 
-    box-shadow:
+    position: absolute;
 
-    0 30px 60px rgba(37,99,235,.15);
+    top: 15px;
+    right: 20px;
 
-    transform:translateY(-10px);
+    font-size: 4rem;
 
-    box-shadow:
-        0 30px 60px rgba(15,23,42,.12);
+    font-weight: 800;
 
-    border-color:#60a5fa;
-
-
-}
-
-
-/* ==========================
-   STEP NUMBER
-========================== */
-
-.process-number{
-
-    position:absolute;
-
-    top:15px;
-
-    right:20px;
-
-    font-size:4rem;
-
-    font-weight:800;
-
-    color:
-
-    rgba(37,99,235,.08);
+    color: rgba(37,99,235,.08);
 
 }
 
 
+/* PROCESS ICON */
 
-/* ==========================
-   ICON
-========================== */
+.process-icon {
 
+    width: 70px;
+    height: 70px;
 
-.process-icon{
+    display: flex;
 
-    width:70px;
+    align-items: center;
+    justify-content: center;
 
-    height:70px;
+    border-radius: 22px;
 
-    display:flex;
+    background: linear-gradient(135deg,#2563eb,#06b6d4);
 
-    align-items:center;
+    color: white;
 
-    justify-content:center;
+    margin-bottom: 25px;
 
-    border-radius:22px;
-
-    background:
-
-    linear-gradient(
-    135deg,
-    #2563eb,
-    #06b6d4
-    );
-
-    color:white;
-
-    margin-bottom:25px;
-
-    box-shadow:
-
-    0 15px 30px rgba(37,99,235,.25);
-
-    transition:.35s ease;
+    box-shadow: 0 15px 30px rgba(37,99,235,.25);
 
     transition:
         transform .35s ease,
@@ -1827,31 +1790,25 @@ button{
 
 }
 
+.process-icon svg {
 
-.process-icon svg{
-
-    width:32px;
-
-    height:32px;
+    width: 32px;
+    height: 32px;
 
 }
 
 
 
-.process-card:hover .process-icon{
 
-    transform:
 
-    rotate(-8deg)
+.process-card:hover .process-icon {
 
-    scale(1.08);
+    transform: scale(1.12) rotate(5deg);
 
-    transform:scale(1.12) rotate(5deg);
-
-    box-shadow:
-        0 0 35px rgba(37,99,235,.25);
+    box-shadow: 0 0 35px rgba(37,99,235,.25);
 
 }
+
 
 
 
@@ -2017,61 +1974,42 @@ button{
 ========================== */
 
 
-.dentist-card{
 
-    text-align:center;
+/* DENTIST CARD */
 
-    padding:35px 30px;
+.dentist-card {
 
-    border-radius:30px;
+    text-align: center;
 
-    background:
+    padding: 35px 30px;
 
-    rgba(255,255,255,.85);
+    border-radius: 30px;
 
+    background: rgba(255,255,255,.85);
 
-    border:
+    border: 1px solid rgba(37,99,235,.10);
 
-    1px solid rgba(37,99,235,.10);
-
-
-    box-shadow:
-
-    0 20px 45px rgba(15,23,42,.06);
-
-
-    transition:.4s ease;
-
-    overflow:hidden;
+    box-shadow: 0 20px 45px rgba(15,23,42,.06);
 
     transition:
         transform .35s ease,
         box-shadow .35s ease,
         border-color .35s ease;
-}
+
+    overflow: hidden;
 
 }
 
+.dentist-card:hover {
 
+    transform: translateY(-10px);
 
-.dentist-card:hover{
+    box-shadow: 0 30px 60px rgba(15,23,42,.12);
 
-    transform:translateY(-12px);
-
-
-    box-shadow:
-
-    0 30px 65px rgba(37,99,235,.18);
-
-    transform:translateY(-10px);
-
-    box-shadow:
-        0 30px 60px rgba(15,23,42,.12);
-
-    border-color:#60a5fa;
-
+    border-color: #60a5fa;
 
 }
+
 
 
 
@@ -2986,6 +2924,9 @@ button{
 
     -webkit-background-clip:text;
 
+    -webkit-background-clip: text;
+background-clip: text;
+
     color:transparent;
 
 }
@@ -3407,6 +3348,9 @@ button{
 
 
     -webkit-background-clip:text;
+
+    -webkit-background-clip: text;
+background-clip: text;
 
 
     color:transparent;
